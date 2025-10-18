@@ -1,0 +1,61 @@
+<!doctypehtml>
+<html style = "height: 100%" lang = "en">
+    <head>
+        <meta http-equiv = "content-security-policy" content = "default-src; form-action; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; connect-src 'self' https://generativelanguage.googleapis.com; img-src data: blob:; media-src data: blob:; object-src blob:">
+        <link rel = "icon" href = "data:">
+        <title>Gemini</title>
+        <meta name = "viewport" content = "initial-scale = 1">
+        <meta charset = "utf8">
+        <meta name = "description" content = "description">
+    </head>
+    <body style = "margin: 0; height: 100%; display: flex; flex-direction: column">
+        <header style = "padding: 0 30px">
+            <div style = "display: flex; justify-content: space-between; align-items: center">
+                <h1>Gemini conversation editor</h1>
+                <button id = "about" style = "height: 24px">about</button>
+            </div>
+            <p style = "margin-top: 0">Important: AI is dangerous. Signals that would indicate trustworthiness in a human are not evidence of trustworthiness in an AI model. The AI does not care. Never rely on information provided by AI without checking a reliable source. Advice offered by AI is useful only as exploratory guesswork. If the AI's responses become incoherent or mystical, terminate the conversation.</p>
+        </header>
+        <main style = "height: 100%; min-height: 0; display: flex">
+            <div style = "width: 100%; display: flex; flex-direction: column">
+                <h2 style = "text-align: center">conversation</h2>
+                <form id = "request" style = "min-height: 0; display: flex">
+                    <fieldset style = "width: 100%; overflow: auto">
+                        <ul style = "margin: 0; padding: 0"></ul>
+                        <button style = "height: 24px">text</button><button style = "height: 24px">file</button>
+                        <p></p>
+                        <div style = "display: flex; justify-content: space-between">
+                            <div><label>model <select name = "select"></select></label> <label>temperature <input style = "height: 18px" type = "number" value = "0" min = "0" max = "2" name = "temperature"></label></div>
+                            <button>generate</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+            <label style = "width: 100%; display: flex; flex-direction: column">
+                <h2 style = "text-align: center">thoughts</h2>
+                <textarea id = "thought" style = "height: 100%; resize: none; overflow: auto" disabled></textarea>
+            </label>
+        </main>
+        <dialog style = "max-width: 50%">
+            <p>Using Gemini through an unofficial app like this one requires an API key to authenticate your Google account.</p>
+            <p>You can create a free API key in <a href = "https://aistudio.google.com/u/0/apikey" target = "_blank">Google AI Studio</a>.</p>
+            <p>This app won't use your API key for anything other than authenticating your messages to Google's AI service.</p>
+            <div style = "margin-bottom: 32px; display: flex; align-items: center">
+                <form>
+                    <fieldset>
+                        <label>Gemini API key: <input type = "password" required></label> <button id = "confirm" style = "height: 24px">confirm</button><button id = "forget" style = "display: none; height: 24px" type = "reset">forget</button>
+                    </fieldset>
+                </form>
+                <p id = "invalid" style = "margin: 0"></p>
+            </div>
+            <div id = "how">
+                <div style = "text-align: center">
+                    <button style = "height: 24px">How to use this app</button>
+                </div>
+            </div>
+        </dialog>
+        <script type = "module">
+            import "/gemini.js"
+        </script>
+    </body>
+</html>
